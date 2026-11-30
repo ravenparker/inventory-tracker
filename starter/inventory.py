@@ -10,27 +10,31 @@ Run it from your repo's top folder (not from inside this folder):
 Before your final push you'll rename this folder to analysis/.
 """
 import json
+DATA_FILE = "../data/healthcare_transactions.txt"
 
+CATEGORY_THRESHOLDS = {
+    "PPE": 20,
+    "Wound Care": 15,
+    "Medication": 15,
+    "Equipment": 10
+}
 
-class YourInventoryItem:
-    """
-    TODO: rename this class to something that fits your scenario, and
-    write a real docstring. What does one of these represent? At minimum
-    you'll need a name and a quantity. Add what your stakeholder asked
-    for, not more and not less.
-    """
-
-    def __init__(self):
-        # TODO: add your own parameters (self, plus each attribute you're
-        # tracking) and store each one as self.whatever = whatever.
-        pass
+class Supply:
+    def __init__(self, name, amount, category):
+        self.name = name
+        self.amount = amount 
+        self.category = category
 
     def is_low_stock(self):
-        """TODO: write your own docstring."""
+        """Check if medical supplies are low in stock. May vary depending on type."""
         # TODO: return True or False. Your stakeholder didn't say what
         # "low" means, so decide, and write down the assumption in
         # REFLECTION.md's "Assumptions" section.
-        pass
+        low = CATEGORY_THRESHOLDS.get(self.category, 10)
+        if self.amount < low: 
+            return True, f"Low stock: {self.name} has {self.amount} available"
+        else: 
+            return False, f"{self.name} has {self.amount} available"
 
 
 def read_batch_file(filepath):
@@ -42,8 +46,14 @@ def read_batch_file(filepath):
     it returns.
     """
     # TODO: implement
-    pass
-
+    with open(filepath) as f:
+        lines = f.read().splitlines()
+        # for line in f.read().splitlines():
+            # lines.append(line)
+            # print(line)
+            
+    return lines
+# print(read_batch_file(DATA_FILE))
 
 def validate_line(line):
     """TODO: write your own docstring. What makes an ADD, REMOVE, or
@@ -53,8 +63,48 @@ def validate_line(line):
     # be present but not a number ("five"). Wrap int(quantity) in a
     # try/except ValueError. That asks Python "did this work?" instead
     # of trying to predict every way it could fail.
-    pass
-
+    """
+    All
+    ADD: 4 fields - command (str), name (str), amount (int), category (str)
+    REMOVE: 3 fields - command (str), name (str), amount (int)
+    SEARCH: 3 fields - command (str), name (str)
+    """
+    fields = line.split(",")
+    fields = [field.strip() for field in fields]
+    command = fields[0]
+    print(command)
+    
+    # Add
+    if command == "ADD":
+        if len(fields) != 4:
+            return False, "wrong field count"
+        try: 
+            int(fields[2])
+        except ValueError, f"{fields[2]} is not a number":
+            return False 
+    
+    # Remove
+    elif command == "REMOVE":
+        if len(fields) != 3:
+            return False, "wrong field count"
+        try: 
+            int(fields[2])
+        except ValueError:
+            return False, f"{fields[2]} is not a number" 
+        try:
+            fields[1] in CATEGORY_THRESHOLDS
+        except KeyError: 
+            return False, f"{fields[1]} is not a valid category"
+    
+    # Search
+    else:
+        if len(fields) != 2:
+                return False, "wrong field count"
+    
+    # pass
+print(validate_line("ADD,Compression Stockings,43,Wound Care"))
+print(validate_line("REMOVE,Face Shields,9"))
+print(validate_line("SEARCH,Digital Thermometers"))
 
 def process_transactions(lines):
     """TODO: write your own docstring."""
@@ -62,6 +112,8 @@ def process_transactions(lines):
     # collection of items, and print a specific message for each line
     # you skip. Return the collection at the end. The full inventory
     # printout is print_summary's job, not this function's.
+    # for line in lines:
+        
     pass
 
 
@@ -85,8 +137,8 @@ def print_summary(items):
     pass
 
 
-# TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("data/____________.txt")
-items = process_transactions(lines)
-print_summary(items)
-export_to_json(items)
+if __name__ == "__main__":
+    lines = read_batch_file(DATA_FILE)
+    items = process_transactions(lines)
+    print_summary(items)
+    export_to_json(items)

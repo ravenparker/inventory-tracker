@@ -17,13 +17,13 @@
 > would you check it?
 
 1. Assumption 1
-   - **Question:** _TODO_
-   - **Assumption:** _TODO_
-   - **Risk:** _TODO_
+   - **Question:** What counts as low stock?
+   - **Assumption:** This may vary if it's a single-use case item or not. If single-use case, such as medicines or bandages, a larger number may be considered "low stock" compared to non-disposable.
+   - **Risk:** Some items might listed under categories that are disposable when they shouldn't be and vice versa.
 2. Assumption 2
-   - **Question:** _TODO_
-   - **Assumption:** _TODO_
-   - **Risk:** _TODO_
+   - **Question:** When counting items, is it counting a pack/set of them or a singular object? (For example, if there's 12 of acetaminophen 200mg, is that 12 pills or 12 bottles of 200mg pills?)
+   - **Assumption:** Since these are items in storage, we can assume items are in bulk, so 12 of acetaminophen 200mg would be 12 _bottles_ of it.
+   - **Risk:** If anything is stored separately or outside of boxes, it may be significantly low stock since it's not stored in bulk.
 
 ## The 3+ edge cases you found and handled
 
