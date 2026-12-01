@@ -1,4 +1,14 @@
-# Programming Fundamentals Project: Inventory Tracker
+# Health Clinic Inventory Tracker
+
+This is an inventory tracker for Priya, a supply coordinator at a community health clinic, built using Python and containing a .txt and .json file, each containing inventory data and tracking any updates to said inventory.
+
+## Business Scenario
+
+Priya is a supply coordinator at a community health clinic. She wanted to track what items were running low, note any changes made to their supplies, and wanted to ensure that if any lines in their logs were incorrect, the lines were printed.
+
+## Key Decisions
+
+
 
 **Replace this README before submitting your final project with:**
 
