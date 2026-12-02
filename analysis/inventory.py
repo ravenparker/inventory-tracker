@@ -181,10 +181,33 @@ def export_to_json(items, filepath="inventory.json"):
 
 
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
-    pass
+    """Display all items, along with a separate low-stock list by category"""
+    if not items:
+        print("No items in inventory")
+    
+    low_stock = {} 
+    
+    print("\n===== INVENTORY SUMMARY =====")
+    print("\nAll Available Supplies:")
+    
+    for item in items.values():
+        print(f"  - {item.name}: {item.amount} available")
+        
+        is_low, message = item.is_low_stock()
+        
+        if is_low:
+            if item.category not in low_stock: 
+                low_stock[item.category] = []
+            low_stock[item.category].append(message)
+    
+    print("\n===== LOW STOCK ALERTS =====")
+    if not low_stock:
+        print("No supplies are currently low in stock")
+    else: 
+        for category, supplies in low_stock.items():
+            print(f"\n{category}:")
+            for supply in supplies:
+                print(f"  - {supply}")
 
 
 if __name__ == "__main__":
