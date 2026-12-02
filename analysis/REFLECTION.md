@@ -33,9 +33,10 @@
 > `data/SOURCE.md` for the full list of edge-case types. You need at
 > least 3 different types.
 
-1. _TODO_
-2. _TODO_
-3. _TODO_
+1. Number not an integer for amount
+2. Attempted to remove an item that doesn't exist or there's not enough of
+3. Search missing item to look for
+4. Command not in uppercase
 
 ## Function scope
 
@@ -44,7 +45,7 @@
 > variable with the same name somewhere else in the script? What would
 > break if every variable were visible everywhere?
 
-_TODO_
+A variable created inside a function doesn't change a variable with the same name somewhere else in the script because of scope. A variable in a function is limited to that function and cannot be changed by anything outside of it. Variables outside of functions can be used by anything within your code, as they're accessible globally. Functions can change global variable values, but anything outside of a function cannot change a variable within a function.
 
 ## Search complexity: linear scan vs. dict lookup
 

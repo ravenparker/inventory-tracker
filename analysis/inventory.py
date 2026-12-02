@@ -1,14 +1,4 @@
-"""
-Command-line inventory tracker -- you choose the scenario.
 
-See ../PROJECT_OVERVIEW.md to pick your stakeholder and data file. Design your own
-class for one inventory item, based on what *your* stakeholder needs.
-There's no single right set of attributes, and that's on purpose.
-
-Run it from your repo's top folder (not from inside this folder):
-    python3 starter/inventory.py
-Before your final push you'll rename this folder to analysis/.
-"""
 import json
 DATA_FILE = "../data/healthcare_transactions.txt"
 
@@ -57,10 +47,7 @@ class Supply:
 def read_batch_file(filepath):
     """
     Read the batch file at `filepath` and return a list of its lines
-    (strings), unchanged. Deciding whether a line is usable happens in
-    validate_line(), not here. Use this docstring as the model for the
-    ones you write below: what the function does, what it takes, and what
-    it returns.
+    (strings), unchanged. 
     """
     # TODO: implement
     with open(filepath) as f:
@@ -70,14 +57,10 @@ def read_batch_file(filepath):
 # print(read_batch_file(DATA_FILE))
 
 def validate_line(line):
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
     """
+    Log any lines that are incorrectly written and print a relevant
+    error with reasoning(s).
+    
     Valid lines:
     ADD: 4 fields - command (str), name (str), amount (int), category (str)
     REMOVE: 3 fields - command (str), name (str), amount (int)
@@ -124,24 +107,16 @@ def validate_line(line):
         name = fields[1]
         if not name:
             return False, "supply name cannot be empty"
-        
-    return (command, name, None, None)
-# print(validate_line("ADD,Compression Stockings,five,Wound Care"))
-# print(validate_line("ADD,Compression Stockings,5,Wound Care"))
-# print(validate_line("REMOVE,Face Shields"))
-# print(validate_line("REMOVE,Face Shields,5"))
-# print(validate_line("SEARCH,Digital Thermometers"))
+        return (command, name, None, None)
 
 def process_transactions(lines):
     """
+    Process all functions based on a given command (add, remove, search).
     Add supplies that are missing, otherwise increment their amounts.
     Remove supplies that are available, unless they'll be in the negatives.
-    Search for the name of a supply and how many are available.
+    Search for the name of a supply and list how many are available.
     """
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
+    
     inventory = {}
     
     for line in lines: 
@@ -182,18 +157,27 @@ def process_transactions(lines):
 
 
 def find_item(items, name):
-    """TODO: write your own docstring."""
-    # TODO: implement
-    
-    # return items.get(name)
-    pass
+    """
+    Return a matching Supply object from `items`, otherwise return None
+    """
+    key = name.strip().lower()
+    return items.get(key)
 
 
 def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
+    """Convert inventory items into a formatted JSON file"""
+    
+    inv = [
+        {
+            "name": item.name,
+            "amount": item.amount,
+            "category": item.category
+        }
+        for item in items.values()
+    ]
+    with open(filepath, "w") as f:
+        json.dump(inv, f)
+    
 
 
 def print_summary(items):
