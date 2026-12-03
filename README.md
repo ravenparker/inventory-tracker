@@ -4,10 +4,15 @@ This is an inventory tracker for Priya, a supply coordinator at a community heal
 
 ## Business Scenario
 
-Priya is a supply coordinator at a community health clinic. She wanted to track what items were running low, note any changes made to their supplies, and wanted to ensure that if any lines in their logs were incorrect, the lines were printed.
+Priya is a supply coordinator at a community health clinic. She wanted to track what items were running low, as it would be an issue if the clinic ran out of gauze or bandages. She also wanted to make note any changes made to their supplies and ensure that if any lines in their logs were incorrect, the lines were printed.
 
 ## Key Decisions
 
+
+## How to Run it
+
+
+## Reflection
 
 
 **Replace this README before submitting your final project with:**

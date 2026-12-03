@@ -33,31 +33,20 @@
 > `data/SOURCE.md` for the full list of edge-case types. You need at
 > least 3 different types.
 
-1. Number not an integer for amount
-2. Attempted to remove an item that doesn't exist or there's not enough of
-3. Search missing item to look for
-4. Command not in uppercase
+1. Number not an integer for amount (147). Line skipped with log "five is not a number." Same with line 155.
+2. Attempted to remove an item that doesn't exist or there's not enough of (221). Line ran with log "Nonexistent Item Nobody Ever Added not found"
+3. Search missing item to look for (383). Line skipped with log "search cannot be empty."
+4. Command not in uppercase (283). Command converted to uppercase and ran.
+5. Command misspelled (328). Line skipped with log "invalid command."
+6. Too many fields for relevant command (358). Line skipped with log "wrong field count." Same with line 374.
 
 ## Function scope
 
-> **Instructions (delete before your final push):** in your own words,
-> why doesn't a variable created inside one of your functions change a
-> variable with the same name somewhere else in the script? What would
-> break if every variable were visible everywhere?
-
-A variable created inside a function doesn't change a variable with the same name somewhere else in the script because of scope. A variable in a function is limited to that function and cannot be changed by anything outside of it. Variables outside of functions can be used by anything within your code, as they're accessible globally. Functions can change global variable values, but anything outside of a function cannot change a variable within a function.
+A variable created inside a function doesn't change a variable with the same name somewhere else in the script because of scope. A variable in a function is limited to that function and cannot be changed by anything outside of it. Variables outside of functions can be used by anything within your code, as they're accessible globally. Functions can change global variable values, but anything outside of a function cannot change a variable within a function. Some functions could break or some values could end up being wrong if a variable shares the same name as another variable within a function if all variables were visible everywhere within your code.
 
 ## Search complexity: linear scan vs. dict lookup
 
-> **Instructions (delete before your final push):** which data structure
-> holds your items (a list, a dict keyed by name, or something else)? How
-> does `find_item` look an item up by name? Label your `find_item`'s time
-> complexity: O(n) for a linear scan, or O(1) on average for a dict
-> lookup. Then explain, using your own code, what happens to
-> `find_item`'s runtime if the inventory grows from about 25 items to
-> 10,000.
-
-_TODO_
+The data structure holding my items is a dict keyed by name. The function `find_item()` defines a key as a name with its whitespaces removed and in lowercase. This way, searches will have consistent casing and shouldn't create any mix-ups with pulling an item from the dict. On average, the time complexity of my search is O(1), or constant time, which would not change the function's runtime if the inventory grew from 25 items to 10,000. 
 
 ## AI-assisted edge-case discovery
 
@@ -69,7 +58,7 @@ _TODO_
 > suggestions before trusting them? Name a specific check, not "I'd be
 > careful."
 
-_TODO_
+The prompt I would give an AI assistant to help find bad or unexpected inputs is, "given the following, what are some potential ways an input could be bad or unexpected, and what are some edge cases that might be missed?" I would then provide an example of the data that should get passed through (in this case "ADD, item_name, amount, category", "REMOVE, item_name, amount", and "SEARCH, item_name") and either provide the function I'm using or provide pseudo-code of how it should work. I'd then check its suggestions by double-checking for errors instead of using it right away, then implementing what works, testing it, and making any necessary adjustments to ensure it works as intended or accounts for things that I may think of aside from what the AI suggested.
 
 ## One real AI prompt, checked
 

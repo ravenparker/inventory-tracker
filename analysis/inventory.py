@@ -1,6 +1,6 @@
 
 import json
-DATA_FILE = "../data/healthcare_transactions.txt"
+DATA_FILE = "data/healthcare_transactions.txt"
 
 CATEGORY_THRESHOLDS = {
     "PPE": 20,
@@ -16,7 +16,7 @@ class Supply:
         self.name = name
         self.amount = amount 
         self.category = category
-
+    
     def is_low_stock(self):
         """Check if medical supplies are low in stock. May vary depending on type."""
         # TODO: return True or False. Your stakeholder didn't say what
@@ -41,7 +41,7 @@ class Supply:
             return False, f"Amount will be negative if reduced by {qty}"
         self.amount -= qty
         return True, f"{self.name} now has {self.amount} available"
-    
+
 
 
 def read_batch_file(filepath):
@@ -49,12 +49,12 @@ def read_batch_file(filepath):
     Read the batch file at `filepath` and return a list of its lines
     (strings), unchanged. 
     """
-    # TODO: implement
+    
     with open(filepath) as f:
         lines = f.read().splitlines()
         
     return lines
-# print(read_batch_file(DATA_FILE))
+
 
 def validate_line(line):
     """
@@ -62,9 +62,11 @@ def validate_line(line):
     error with reasoning(s).
     
     Valid lines:
-    ADD: 4 fields - command (str), name (str), amount (int), category (str)
-    REMOVE: 3 fields - command (str), name (str), amount (int)
-    SEARCH: 3 fields - command (str), name (str)
+    ADD: 4 fields - command (str: "ADD"), name (str), amount (positive non-zero
+    int), category (str = key in CATEGORY_THRESHOLDS)
+    REMOVE: 3 fields - command (str: "REMOVE"), name (str), amount (positive
+    non-zero int)
+    SEARCH: 3 fields - command (str: "SEARCH"), name (str)
     """
     fields = [field.strip() for field in line.strip().split(",")]
     command = fields[0].upper()
@@ -175,6 +177,7 @@ def export_to_json(items, filepath="inventory.json"):
         }
         for item in items.values()
     ]
+    
     with open(filepath, "w") as f:
         json.dump(inv, f)
     
@@ -186,6 +189,7 @@ def print_summary(items):
         print("No items in inventory")
     
     low_stock = {} 
+    
     
     print("\n===== INVENTORY SUMMARY =====")
     print("\nAll Available Supplies:")
@@ -199,6 +203,7 @@ def print_summary(items):
             if item.category not in low_stock: 
                 low_stock[item.category] = []
             low_stock[item.category].append(message)
+    
     
     print("\n===== LOW STOCK ALERTS =====")
     if not low_stock:
