@@ -1,6 +1,6 @@
 # Health Clinic Inventory Tracker
 
-This is an inventory tracker for Priya, a supply coordinator at a community health clinic, built using Python and containing a .txt and .json file, each containing inventory data and tracking any updates to said inventory.
+This is a command line inventory tracker for Priya, a supply coordinator at a community health clinic, built using Python and containing a .txt and .json file, each containing inventory data and tracking any updates to said inventory.
 
 ## Business Scenario
 
