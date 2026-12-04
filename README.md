@@ -8,11 +8,13 @@ Priya is a supply coordinator at a community health clinic. She wanted to track 
 
 ## What it Does
 
-
+The script processes a supply transaction file. It validates all lines within the transaction file, checking for each command, item name, the amount, and command, ensuirng they're all formatted properly. Any valid transactions are then processed to either add new items to the clinic's inventory, increase existing stock amounts, remove existing item amounts from inventory if there's enough available, and checking current inventory levels. By the end, it creates a summary, one with all inventory items and their respective amounts, and makes an additional summary logging all low stock items after exporting the inventory list to a JSON file.
 
 ## Findings
 
+*12 lines were skipped:* Each line skipped had a reasoning listed. Some had empty item names (Line skipped: SEARCH,, supply name cannot be empty), some REMOVE lines were skipped for attempting to reduce more than what was available (Amount will be negative if reduced by 4), some had an incorrect number of fields (Line skipped: REMOVE,Acetaminophen 500mg, wrong field count), a misspelled command (Line skipped: ADDD,Blood Pressure Cuffs,5,Equipment, invalid command), and any items not found (with REMOVE and SEARCH commands specifically) that were already in inventory were also skipped (Another Fake Item not found).
 
+*Low Stock Items:* Blood Pressure Cuffs were logged as having 0 available by the end of the run. Elastic bandages were logged with 0 available by the end of the run. These are listed in an additional summary log labeled as "Low Stock Alerts" which is separate from the overall inventory summary logging all items (including the low stock ones).
 
 ## Key Decisions
 
@@ -34,37 +36,6 @@ This will print a summary of all in stock items and another summary of low stock
 
 ## Reflection
 
-**Replace this README before submitting your final project with:**
-
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
-  linking to `analysis/REFLECTION.md`.
-
-Write it for an employer who has never seen this assignment.
-
----
-
-## Before you submit
-
-Your final repo is for employers, not for school. Before your final push:
-
-- **Delete `CHECKLIST_RUBRIC.md` and `PROJECT_OVERVIEW.md`.** They're school-facing and stay in the LMS.
-- **Delete every Instructions (delete before your final push) block and
-  every `_TODO_` in `starter/REFLECTION.md`.** Keep the headings and your
-  answers.
-- **Rename the `starter` folder to `analysis`:**
-
-  ```bash
-  git mv starter analysis
-  ```
-
-  Then run it with `python3 analysis/inventory.py`.
-- Replace this README with your own, using the sections at the top.
+- Differences in using try/except blocks and conditional statements. `If` statements should be used for things that are predictable (like the number of lines in a field), whereas `try/except` blocks could be used for making conversions without crashing the entire program (in this case, with ensuring the `amount` field contains an integer and attempting to convert it to one if not).
+- I have a way to log if an amount added or removed was zero or negative, but I don't have any checks to validate that, which is one thing I would improve on.
+- Another thing I would improve is the category checker when validating an ADD line. Currently, it only checks if the category exists, but not if the category matches previously added items. For example, Acetaminophem 500mg exists under Medication, but there's nothing preventing it from being added to Equipment even if it _should_ be under Medication instead. Full reflection: analysis/REFLECTION.md
