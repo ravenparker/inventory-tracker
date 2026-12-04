@@ -111,6 +111,7 @@ def validate_line(line):
             return False, "supply name cannot be empty"
         return (command, name, None, None)
 
+
 def process_transactions(lines):
     """
     Process all functions based on a given command (add, remove, search).

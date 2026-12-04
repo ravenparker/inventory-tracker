@@ -46,7 +46,7 @@ A variable created inside a function doesn't change a variable with the same nam
 
 ## Search complexity: linear scan vs. dict lookup
 
-The data structure holding my items is a dict keyed by name. The function `find_item()` defines a key as a name with its whitespaces removed and in lowercase. This way, searches will have consistent casing and shouldn't create any mix-ups with pulling an item from the dict. On average, the time complexity of my search is O(1), or constant time, which would not change the function's runtime if the inventory grew from 25 items to 10,000. 
+The data structure holding my items is a dict keyed by name. The function `find_item()` defines a key as a name with its whitespaces removed and in lowercase. This way, searches will have consistent casing and shouldn't create any mix-ups with pulling an item from the dict. On average, the time complexity of my search is O(1), or constant time, which would not change the function's runtime if the inventory grew from 25 items to 10,000.
 
 ## AI-assisted edge-case discovery
 
@@ -62,28 +62,31 @@ The prompt I would give an AI assistant to help find bad or unexpected inputs is
 
 ## One real AI prompt, checked
 
-> **Instructions (delete before your final push):** paste one prompt you
-> actually used with an AI during this sprint, word for word, in the box
-> below. Then fill in the four lines under it:
->
-> - **Technique:** which technique(s) it uses (Task / Context / Evidence /
->   Output, one-shot, XML tags, plan mode, tests and edge cases), and
->   where each one shows up in the prompt.
-> - **What came back:** the AI's answer, trimmed but not reworded.
-> - **How I checked it:** one concrete check you ran yourself: a case you
->   worked by hand, a test you wrote, or re-running your code on your
->   data file.
-> - **What the check showed:** was the answer right, partly right, or
->   wrong? What did you keep, change or throw out?
->
-> Didn't use AI? Write the prompt you would have used, label it "not
-> sent", and run the same check on your own code instead.
+Prompt:
 
 ```text
-(paste your prompt here)
+Give a recommendation for catching some edge cases that may be missed by the following function, given the following class:
+
+`class Supply`
+
+`def validate_lines()`
+
+(The above function and class were fully copy-pasted into the prompt.)
 ```
 
-- **Technique:** _TODO_
-- **What came back:** _TODO_
-- **How I checked it:** _TODO_
-- **What the check showed:** _TODO_
+- **Technique:** Edge cases
+- **What came back:** I would recommend adding a validation check to ensure that the supplied category exists as a key in CATEGORY_THRESHOLDS.
+
+Add the following check in the ADD case after unpacking the fields:
+
+```python
+if category not in CATEGORY_THRESHOLDS:
+    return False, f"invalid category: {category}"```
+Reasoning: Although the docstring specifies that category must be a string, it does not guarantee that the supplied string corresponds to a recognized category. Without this check, an unrecognized category could be accepted and potentially cause issues later when attempting to retrieve its associated threshold from CATEGORY_THRESHOLDS.
+
+- **How I checked it:** ```python
+print(validate_line("ADD, Acetaminophen, 4, Medication"))
+print(validate_line("ADD, Acetaminophen, 4, Medicine"))```
+- **What the check showed:** ```bash
+('ADD', 'Acetaminophen', 4, 'Medication')
+(False, 'Medicine is not a valid category')```

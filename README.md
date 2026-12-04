@@ -6,14 +6,33 @@ This is an inventory tracker for Priya, a supply coordinator at a community heal
 
 Priya is a supply coordinator at a community health clinic. She wanted to track what items were running low, as it would be an issue if the clinic ran out of gauze or bandages. She also wanted to make note any changes made to their supplies and ensure that if any lines in their logs were incorrect, the lines were printed.
 
+## What it Does
+
+
+
+## Findings
+
+
+
 ## Key Decisions
 
+*Class called `Supply`:* Contains `name` for the name of the item that should be tracked in the clinic's inventory, `amount` for how much of the supply of said named item is available, and `category` for the item's type.
+
+*Assumptions:* My main assumptions with the inventory were regarding what would count as low stock, which I determined would vary by category. Equipment having sufficient stock would be a smaller number than medications, wound care, and especially disposable PPE. I also assumed that all items in stock are stored in bulk rather than individually, such as a box of latex gloves or a bottle of acetaminophen rather than a singular glove or singular pill.
+
+*Search with Big-O:* Search time complexity is O(1), or constant time, since it uses a dict and can search by name instead of looping through the entire inventory.
 
 ## How to Run it
 
+After pulling this repo, from the top folder, run:
+
+```bash
+python3 analysis/inventory.py
+```
+
+This will print a summary of all in stock items and another summary of low stock items in the terminal. It will also create an `inventory.json` file.
 
 ## Reflection
-
 
 **Replace this README before submitting your final project with:**
 
